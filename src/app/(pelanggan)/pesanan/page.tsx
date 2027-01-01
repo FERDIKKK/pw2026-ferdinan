@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import AlamatIndonesia, {
   type NilaiAlamatIndonesia,
@@ -17,7 +17,7 @@ import {
   type UkuranProduk,
 } from "@/lib/data";
 
-export default function PesananPage() {
+function PesananContent() {
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode");
   const produkQuery = searchParams.get("produk");
@@ -311,5 +311,20 @@ export default function PesananPage() {
         </div>
       </div>
     </section>
+  );
+}
+
+export default function PesananPage() {
+  return (
+    <Suspense
+      fallback={
+        <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <div className="rounded-2xl border border-zinc-200 bg-white p-6 text-sm text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950">
+            Memuat halaman pesanan...
+          </div>
+        </section>
+      }>
+      <PesananContent />
+    </Suspense>
   );
 }
