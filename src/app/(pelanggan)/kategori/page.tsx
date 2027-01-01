@@ -3,8 +3,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { PRODUK_LIST, formatRupiah } from "@/lib/data";
+import { PRODUK_LIST } from "@/lib/data";
+import KatalogInteraktif from "@/components/pelanggan/KatalogInteraktif";
 
 const KATEGORI_FILTER = [
   "Semua Produk",
@@ -73,39 +73,14 @@ export default function KategoriPage() {
       </div>
 
       {/* Daftar Produk */}
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {hasil.map((item) => (
-          <Link
-            key={item.id}
-            href={`/produk/${item.id}`}
-            className="group overflow-hidden rounded-lg border border-zinc-200 bg-white transition hover:border-amber-500/70 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600">
-            <div className="aspect-[4/5] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
-              <img
-                src={item.gambar}
-                alt={item.nama}
-                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-              />
-            </div>
-            <div className="p-4">
-              <p className="text-[11px] uppercase tracking-wider text-zinc-500">
-                {item.kategori}
-              </p>
-              <h2 className="mt-1 text-sm font-medium text-zinc-900 dark:text-white">
-                {item.nama}
-              </h2>
-              <p className="mt-2 text-sm font-semibold text-amber-600 dark:text-amber-400">
-                {formatRupiah(item.harga)}
-              </p>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      {hasil.length === 0 && (
-        <p className="mt-8 rounded-lg border border-zinc-200 bg-white p-6 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+      {hasil.length > 0 ?
+        <div className="mt-8">
+          <KatalogInteraktif items={hasil} />
+        </div>
+      : <p className="mt-8 rounded-lg border border-zinc-200 bg-white p-6 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
           Produk tidak ditemukan. Coba kata kunci atau kategori lain.
         </p>
-      )}
+      }
     </section>
   );
 }

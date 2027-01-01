@@ -26,9 +26,7 @@ export default function Footer() {
             Login / Daftar
           </Link>
         </div>
-        <p className="text-xs text-zinc-600">
-          © {new Date().getFullYear()} FERDINAN Store.
-        </p>
+        <p className="text-xs text-zinc-600">© 2026 FERDINAN Store.</p>
       </div>
     </footer>
   );

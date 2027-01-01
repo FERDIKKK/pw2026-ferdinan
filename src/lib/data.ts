@@ -2,6 +2,24 @@
 
 export type KategoriSlug = "semua" | "baju" | "celana" | "jaket" | "sepatu";
 
+export const UKURAN_PRODUK = ["S", "M", "L", "XL", "XXL", "XXXL"] as const;
+export type UkuranProduk = (typeof UKURAN_PRODUK)[number];
+
+export interface SpesifikasiProduk {
+  bahan: string;
+  gramasi?: string;
+  fit: string;
+  ukuranTersedia: string[];
+  panduanUkuran: {
+    ukuran: string;
+    minBb: number;
+    maxBb: number;
+    minTb: number;
+    maxTb: number;
+  }[];
+  perawatan: string;
+}
+
 export interface Produk {
   id: string;
   nama: string;
@@ -10,6 +28,9 @@ export interface Produk {
   stok: number;
   deskripsi: string;
   gambar: string;
+  gambarPolos?: string;
+  model3dUrl?: string;
+  spesifikasi?: SpesifikasiProduk;
 }
 
 export interface Pesanan {
@@ -18,6 +39,7 @@ export interface Pesanan {
   emailUser: string;
   alamat: string;
   namaProduk: string;
+  ukuran?: UkuranProduk;
   jumlah: number;
   totalHarga: number;
   metodePembayaran: "CASH" | "TF";
@@ -130,6 +152,7 @@ export const PESANAN_AWAL: Pesanan[] = [
     emailUser: "budi@mail.com",
     alamat: "Jl. Setiabudi No. 45, Bandung",
     namaProduk: "Jaket Bomber Canvas",
+    ukuran: "L",
     jumlah: 1,
     totalHarga: 285000,
     metodePembayaran: "TF",
@@ -142,6 +165,7 @@ export const PESANAN_AWAL: Pesanan[] = [
     emailUser: "siti@mail.com",
     alamat: "Jl. Sukajadi No. 12, Bandung",
     namaProduk: "Kaos Heavyweight Hitam",
+    ukuran: "M",
     jumlah: 2,
     totalHarga: 230000,
     metodePembayaran: "CASH",

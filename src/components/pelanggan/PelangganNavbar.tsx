@@ -5,6 +5,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useKeranjang } from "@/context/KeranjangContext";
+import { bacaProfil } from "@/lib/profil";
 import MarqueeBanner from "./MarqueeBanner";
 
 const NAV_ITEMS = [
@@ -16,13 +18,21 @@ const NAV_ITEMS = [
 
 export default function PelangganNavbar() {
   const pathname = usePathname();
+  const { totalItem, bukaKeranjang } = useKeranjang();
   const [isDark, setIsDark] = useState(true);
+  const [fotoProfil, setFotoProfil] = useState<string>("");
 
   useEffect(() => {
     const saved = localStorage.getItem("ferdinan-theme");
     const dark = saved ? saved === "dark" : true;
     setIsDark(dark);
     document.documentElement.classList.toggle("dark", dark);
+
+    const muatFoto = () => setFotoProfil(bacaProfil().foto || "");
+    muatFoto();
+    window.addEventListener("ferdinan-profil-updated", muatFoto);
+    return () =>
+      window.removeEventListener("ferdinan-profil-updated", muatFoto);
   }, []);
 
   function toggleTheme() {
@@ -65,6 +75,35 @@ export default function PelangganNavbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {/* Tombol Keranjang */}
+            <button
+              type="button"
+              onClick={bukaKeranjang}
+              aria-label="Buka keranjang belanja"
+              title="Keranjang Belanja"
+              className="relative flex h-9 w-9 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 text-zinc-800 transition hover:border-amber-500 hover:text-amber-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:text-amber-400">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4">
+                <path d="M6 6h15l-1.5 9h-12z" />
+                <path d="M6 6 5.2 3H2" />
+                <circle cx="9" cy="20" r="1.5" />
+                <circle cx="18" cy="20" r="1.5" />
+              </svg>
+              {totalItem > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-zinc-950">
+                  {totalItem}
+                </span>
+              )}
+            </button>
+
+            {/* Tombol Tema Gelap/Terang */}
             <button
               type="button"
               onClick={toggleTheme}
@@ -74,7 +113,6 @@ export default function PelangganNavbar() {
               title={isDark ? "Tema Terang" : "Tema Gelap"}
               className="flex h-9 w-9 items-center justify-center rounded-md border border-zinc-300 bg-zinc-100 text-zinc-800 transition hover:border-amber-500 hover:text-amber-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:text-amber-400">
               {isDark ?
-                /* Ikon Matahari */
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-4 w-4"
@@ -87,8 +125,7 @@ export default function PelangganNavbar() {
                   <circle cx="12" cy="12" r="4" />
                   <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
                 </svg>
-              : /* Ikon Bulan */
-                <svg
+              : <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-4 w-4"
                   viewBox="0 0 24 24"
@@ -101,6 +138,33 @@ export default function PelangganNavbar() {
                 </svg>
               }
             </button>
+
+            {/* Tombol Profil */}
+            <Link
+              href="/profil"
+              aria-label="Profil Pengguna"
+              title="Profil Pengguna"
+              className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-zinc-300 bg-zinc-100 text-zinc-800 transition hover:border-amber-500 hover:text-amber-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:text-amber-400">
+              {fotoProfil ?
+                <img
+                  src={fotoProfil}
+                  alt="Profil"
+                  className="h-full w-full object-cover"
+                />
+              : <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c1.5-4 14.5-4 16 0" />
+                </svg>
+              }
+            </Link>
 
             <Link
               href="/login"
