@@ -1,5 +1,6 @@
 /** @format */
 
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import "../globals.css";
 import PelangganNavbar from "@/components/pelanggan/PelangganNavbar";
@@ -41,12 +42,14 @@ export default function PelangganLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-screen flex-col bg-zinc-50 text-zinc-900 transition-colors duration-200 dark:bg-[#0b0b0c] dark:text-zinc-100">
-        <KeranjangProvider>
-          <PelangganNavbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <KeranjangDrawer />
-        </KeranjangProvider>
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <KeranjangProvider>
+            <PelangganNavbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <KeranjangDrawer />
+          </KeranjangProvider>
+        </Suspense>
       </body>
     </html>
   );
