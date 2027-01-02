@@ -46,7 +46,7 @@ export default function TentangPage() {
       <div className="grid items-center gap-8 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-950 sm:p-10 md:grid-cols-[240px_1fr]">
         <div className="mx-auto flex h-52 w-52 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 bg-[#0b0b0c] p-3 dark:border-zinc-800">
           <img
-            src="/logo-ferdinan.png"
+            src="/logo-ferdinan.jpeg"
             alt="Logo FERDINAN Fashion UMKM"
             className="h-full w-full object-contain"
           />
